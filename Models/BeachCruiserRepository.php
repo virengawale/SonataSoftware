@@ -10,7 +10,7 @@
  * The PHP equivalent of opening a mystery tupperware from the fridge.
  * You asked for leftovers. You got false. No refunds.
  */
-class BeachCruiserRepository {
+class BeachCruiserRepository implements RepositoryInterface {
 
     private $dataPath;
     private $cachePath;

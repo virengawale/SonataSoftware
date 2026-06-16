@@ -14,10 +14,10 @@
  */
 class BeachCruiserService {
 
-    /** @var BeachCruiserRepository */
+    /** @var RepositoryInterface */
     private $repo;
 
-    public function __construct(BeachCruiserRepository $repo) {
+    public function __construct(RepositoryInterface $repo) {
         $this->repo = $repo;
     }
 

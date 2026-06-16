@@ -12,10 +12,10 @@
  */
 class MountainBikeService {
 
-    /** @var MountainBikeRepository */
+    /** @var RepositoryInterface */
     private $repo;
 
-    public function __construct(MountainBikeRepository $repo) {
+    public function __construct(RepositoryInterface $repo) {
         $this->repo = $repo;
     }
 

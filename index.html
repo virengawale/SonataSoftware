@@ -174,14 +174,14 @@
         <div class="card-emoji">🏖️</div>
         <h2>Beach Cruisers</h2>
         <p>Laid-back frames, wide tires, and enough style to make the seagulls jealous. Perfect for boardwalks and gentle existential crises.</p>
-        <button class="card-btn beach-btn" onclick="window.location.href='beach-cruisers.html'">Browse Beach Cruisers</button>
+        <button class="card-btn beach-btn" onclick="window.location.href='Views/beach-cruisers.html'">Browse Beach Cruisers</button>
     </div>
 
     <div class="card" id="mountainCard">
         <div class="card-emoji">⛰️</div>
         <h2>Mountain Bikes</h2>
         <p>Suspension forks, aggressive geometry, and enough gears to confuse anyone who's never left the city. For people who think flat is boring.</p>
-        <button class="card-btn mountain-btn" onclick="window.location.href='mountain-bikes.html'">Browse Mountain Bikes</button>
+        <button class="card-btn mountain-btn" onclick="window.location.href='Views/mountain-bikes.html'">Browse Mountain Bikes</button>
     </div>
 </div>
 
@@ -206,7 +206,7 @@
     function doReset() {
         showToast('Resetting all data... 🔄');
         $.ajax({
-            url: '/handlers/bike-handler.php?action=reset',
+            url: '/Controllers/BikeController.php?action=reset',
             method: 'POST',
             contentType: 'application/json',
             success: function(response) {

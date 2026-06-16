@@ -9,7 +9,7 @@
  */
 class AccessoryService {
 
-    /** @var AccessoryRepository */
+    /** @var RepositoryInterface */
     private $repo;
 
     // Bundle deal: these two accessory IDs together get a 10% discount.
@@ -18,7 +18,7 @@ class AccessoryService {
     const BUNDLE_ID_B = 3;
     const BUNDLE_DISCOUNT_RATE = 0.10;
 
-    public function __construct(AccessoryRepository $repo) {
+    public function __construct(RepositoryInterface $repo) {
         $this->repo = $repo;
     }
 

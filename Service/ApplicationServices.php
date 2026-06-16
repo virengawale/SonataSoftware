@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/../data/BeachCruiserRepository.php';
-require_once __DIR__ . '/../data/MountainBikeRepository.php';
-require_once __DIR__ . '/../data/AccessoryRepository.php';
+require_once __DIR__ . '/../Models/RepositoryInterface.php';
+require_once __DIR__ . '/../Models/BeachCruiserRepository.php';
+require_once __DIR__ . '/../Models/MountainBikeRepository.php';
+require_once __DIR__ . '/../Models/AccessoryRepository.php';
 require_once __DIR__ . '/BeachCruiserService.php';
 require_once __DIR__ . '/MountainBikeService.php';
 require_once __DIR__ . '/AccessoryService.php';

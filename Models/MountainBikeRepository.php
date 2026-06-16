@@ -11,7 +11,7 @@
  * This is the optimization. It works. It is also the kind of thing you replace
  * with Redis or Memcached and feel very modern for exactly one sprint.
  */
-class MountainBikeRepository {
+class MountainBikeRepository implements RepositoryInterface {
 
     private $dataPath;
     private $cachePath;

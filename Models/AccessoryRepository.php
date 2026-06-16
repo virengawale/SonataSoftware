@@ -9,7 +9,7 @@
  * But here we are, and it works, and refactoring it is left as an exercise
  * for the developer who gets handed this codebase in 2026 and says "what is this."
  */
-class AccessoryRepository {
+class AccessoryRepository implements RepositoryInterface {
 
     private $dataPath;
     private $cachePath;

@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  bike-rental:
+    build: .
+    container_name: bike-rental
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
