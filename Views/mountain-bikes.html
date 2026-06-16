@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beach Cruisers — PedalPal Bike Rentals</title>
+    <title>Mountain Bikes — PedalPal Bike Rentals</title>
     <!-- jQuery 1.12.4: EOL since 2016. Still works. Still here. Like a flip phone in a drawer. -->
     <script src="https://code.jquery.com/jquery-1.12.4.min.js"
             integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ="
@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             min-height: 100vh;
             padding: 30px 20px;
         }
@@ -43,7 +43,7 @@
             flex-wrap: wrap;
             gap: 24px;
             justify-content: center;
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -51,7 +51,7 @@
             background: white;
             border-radius: 14px;
             padding: 28px;
-            width: 300px;
+            width: 320px;
             box-shadow: 0 12px 40px rgba(0,0,0,0.15);
             transition: transform 0.2s;
         }
@@ -61,6 +61,12 @@
         .bike-card h3 {
             font-size: 1.3rem;
             color: #222;
+            margin-bottom: 4px;
+        }
+
+        .bike-brand {
+            font-size: 0.85rem;
+            color: #aaa;
             margin-bottom: 14px;
         }
 
@@ -77,7 +83,7 @@
         .bike-price {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #e03050;
+            color: #0077cc;
             margin: 14px 0;
         }
 
@@ -102,11 +108,11 @@
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
             color: white;
         }
 
-        .rent-btn:hover:not(:disabled) { background: linear-gradient(135deg, #e070e8, #e03050); }
+        .rent-btn:hover:not(:disabled) { background: linear-gradient(135deg, #2d8fe0, #00c8d8); }
         .rent-btn:active:not(:disabled) { transform: scale(0.97); }
         .rent-btn:disabled {
             background: #e0e0e0;
@@ -185,7 +191,7 @@
         .accessory-info h4 { font-size: 1rem; color: #222; margin-bottom: 4px; }
         .accessory-info .acc-desc { font-size: 0.85rem; color: #888; margin-bottom: 4px; }
         .accessory-info .acc-meta { font-size: 0.8rem; color: #aaa; }
-        .accessory-price { font-weight: 700; color: #e03050; font-size: 1.05rem; white-space: nowrap; }
+        .accessory-price { font-weight: 700; color: #0077cc; font-size: 1.05rem; white-space: nowrap; }
 
         .qty-control {
             display: flex;
@@ -195,10 +201,10 @@
 
         .qty-btn {
             width: 32px; height: 32px;
-            border: 2px solid #e03050;
+            border: 2px solid #0077cc;
             border-radius: 50%;
             background: white;
-            color: #e03050;
+            color: #0077cc;
             font-size: 1.1rem;
             font-weight: 700;
             cursor: pointer;
@@ -208,7 +214,7 @@
             transition: background 0.15s, color 0.15s;
         }
 
-        .qty-btn:hover { background: #e03050; color: white; }
+        .qty-btn:hover { background: #0077cc; color: white; }
 
         .qty-display {
             min-width: 28px;
@@ -261,7 +267,7 @@
             padding: 14px;
             border: none;
             border-radius: 10px;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
             color: white;
             font-size: 1.1rem;
             font-weight: 700;
@@ -270,7 +276,7 @@
             transition: background 0.2s;
         }
 
-        .confirm-btn:hover { background: linear-gradient(135deg, #e070e8, #e03050); }
+        .confirm-btn:hover { background: linear-gradient(135deg, #2d8fe0, #00c8d8); }
         .confirm-btn:disabled { background: #e0e0e0; color: #aaa; cursor: not-allowed; }
 
         .skip-btn {
@@ -301,9 +307,9 @@
 <body>
 
 <div class="page-header">
-    <a href="index.html" class="back-link">← Back to PedalPal</a>
-    <h1>🏖️ Beach Cruisers</h1>
-    <p>Slow down. Feel the breeze. Avoid thinking about your inbox.</p>
+    <a href="../index.html" class="back-link">← Back to PedalPal</a>
+    <h1>⛰️ Mountain Bikes</h1>
+    <p>More gears than you'll use. More suspension than you need. Exactly the right amount of fun.</p>
 </div>
 
 <div id="bikesContainer" class="bikes-grid">
@@ -352,24 +358,24 @@
 <script>
     // In .NET this was an IHttpHandler. In PHP this is just a file.
     // The file does not know it's an endpoint. It has no opinions about HTTP. It just runs.
-    var BIKE_HANDLER_URL    = '/handlers/bike-handler.php';
-    var ACCESSORY_HANDLER_URL = '/handlers/accessory-handler.php';
-    var BIKE_TYPE = 'beach';
+    var BIKE_HANDLER_URL      = '/Controllers/BikeController.php';
+    var ACCESSORY_HANDLER_URL = '/Controllers/AccessoryController.php';
+    var BIKE_TYPE  = 'mountain';
     var BUNDLE_IDS = [1, 3]; // Water Bottle + Bike Light = 10% off
 
     var currentBikeId = null;
     var accessories   = [];
 
-    // Load bikes on page load
     $(document).ready(function() {
         loadBikes();
 
         // Event handlers registered ONCE here, outside openAccessoryModal.
-        // If you move these inside openAccessoryModal, they stack on every call.
-        // Each click of "Rent This Bike" would add another handler.
-        // By the third bike you'd click once and fire three times.
-        // jQuery 1.12.4 will happily let you do this. It does not judge. It just executes. Repeatedly.
-        // So: handlers go here. Once. At startup.
+        // The same warning applies here as in beach-cruisers.html.
+        // Registering handlers inside openAccessoryModal would stack them.
+        // Each rental attempt would add another layer of handlers.
+        // jQuery 1.12.4 does not protect you from this. It never did.
+        // It would just fire them all, silently, in the order they were registered.
+        // We are registering them once. Here. Now. And not again.
 
         $('#modalClose').on('click', closeModal);
         $('#skipAccessoriesBtn').on('click', function() {
@@ -381,18 +387,16 @@
             submitOrder();
         });
 
-        // Qty +/- buttons: delegated events on the accessory list (dynamic content)
         $('#accessoryList').on('click', '.qty-btn-minus', function() {
-            var id  = parseInt($(this).data('id'), 10);
+            var id = parseInt($(this).data('id'), 10);
             adjustQty(id, -1);
         });
 
         $('#accessoryList').on('click', '.qty-btn-plus', function() {
-            var id  = parseInt($(this).data('id'), 10);
+            var id = parseInt($(this).data('id'), 10);
             adjustQty(id, +1);
         });
 
-        // Close modal on overlay click
         $('#accessoryModal').on('click', function(e) {
             if ($(e.target).is('#accessoryModal')) {
                 closeModal();
@@ -402,18 +406,14 @@
     });
 
     function loadBikes() {
-        // In .NET this was an async Task<IHttpActionResult>.
-        // In jQuery 1.12.4 this is $.ajax with a success callback.
-        // The success callback has no async/await. It has a function inside a function.
-        // It is callback city. Population: us.
         $.ajax({
-            url: BIKE_HANDLER_URL + '?action=beach',
+            url: BIKE_HANDLER_URL + '?action=mountain',
             method: 'GET',
             dataType: 'json',
             success: function(bikes) {
                 renderBikes(bikes);
             },
-            error: function(xhr, status, err) {
+            error: function() {
                 $('#bikesContainer').html('<div class="error-msg">Failed to load bikes. The PHP server may not be running. Try: npm start</div>');
             }
         });
@@ -432,29 +432,35 @@
             return;
         }
 
+        // Mountain bike JSON uses PascalCase keys: ModelName, Brand, BikeID, etc.
+        // Beach cruisers used snake_case. Different data sources, different naming conventions.
+        // Nobody had a meeting about this. It shows.
         $.each(bikes, function(i, bike) {
-            var available  = bike.is_available;
+            var available  = bike.IsAvailable;
             var statusHtml = available
                 ? '<span class="status-badge status-available">Available</span>'
                 : '<span class="status-badge status-rented">Rented</span>';
 
             var btnHtml = available
-                ? '<button class="rent-btn" data-id="' + bike.bike_id + '">Rent This Bike</button>'
+                ? '<button class="rent-btn" data-id="' + bike.BikeID + '">Rent This Bike</button>'
                 : '<button class="rent-btn" disabled>Not Available</button>';
 
             var card = '<div class="bike-card">' +
-                '<h3>' + bike.model_name + '</h3>' +
+                '<h3>' + bike.ModelName + '</h3>' +
+                '<div class="bike-brand">' + bike.Brand + '</div>' +
                 statusHtml +
-                '<div class="bike-detail"><span class="label">Color</span><span class="value">' + bike.color + '</span></div>' +
-                '<div class="bike-detail"><span class="label">Frame Size</span><span class="value">' + bike.frame_size + '</span></div>' +
-                '<div class="bike-price">$' + bike.daily_rate.toFixed(2) + '/day</div>' +
+                '<div class="bike-detail"><span class="label">Suspension</span><span class="value">' + bike.SuspensionType + '</span></div>' +
+                '<div class="bike-detail"><span class="label">Frame</span><span class="value">' + bike.FrameMaterial + '</span></div>' +
+                '<div class="bike-detail"><span class="label">Gears</span><span class="value">' + bike.GearCount + '</span></div>' +
+                '<div class="bike-detail"><span class="label">Terrain</span><span class="value">' + bike.Terrain + '</span></div>' +
+                '<div class="bike-detail"><span class="label">Weight</span><span class="value">' + bike.WeightKg + ' kg</span></div>' +
+                '<div class="bike-price">$' + bike.DailyRate.toFixed(2) + '/day</div>' +
                 btnHtml +
                 '</div>';
 
             $container.append(card);
         });
 
-        // Bind rent buttons — rebind on each render (the buttons are fresh DOM)
         $container.off('click', '.rent-btn').on('click', '.rent-btn', function() {
             var bikeId = parseInt($(this).data('id'), 10);
             rentBike(bikeId);
@@ -472,7 +478,7 @@
                 if (response.Success) {
                     currentBikeId = bikeId;
                     openAccessoryModal(bikeId);
-                    refreshBikes(); // refresh in background so the card shows as rented
+                    refreshBikes();
                 } else {
                     alert('Could not rent bike: ' + response.Message);
                     refreshBikes();
@@ -487,9 +493,8 @@
     function openAccessoryModal(bikeId) {
         currentBikeId = bikeId;
 
-        // Reset modal state
         $('#accessoryList').html('<p style="color:#888;text-align:center;padding:20px;">Loading accessories...</p>');
-        $('#modalSubtitle').text('Rented! Would you like to add anything?');
+        $('#modalSubtitle').text('Rented! Would you like to add anything for your ride?');
         $('#bundleBanner').removeClass('active');
         $('#subtotalLine').hide();
         $('#discountLine').hide();
@@ -501,14 +506,12 @@
 
         $('#accessoryModal').addClass('active');
 
-        // Fetch accessories compatible with beach bikes
         $.ajax({
             url: ACCESSORY_HANDLER_URL + '?bikeType=' + BIKE_TYPE,
             method: 'GET',
             dataType: 'json',
             success: function(data) {
                 accessories = data;
-                // Initialize quantities to 0
                 $.each(accessories, function(i, acc) {
                     acc._qty = 0;
                 });
@@ -525,7 +528,7 @@
         $list.empty();
 
         if (!accessories || accessories.length === 0) {
-            $list.html('<p style="color:#888;text-align:center;padding:20px;">No accessories available.</p>');
+            $list.html('<p style="color:#888;text-align:center;padding:20px;">No accessories available for mountain bikes.</p>');
             return;
         }
 
@@ -576,8 +579,8 @@
     function updateTotals() {
         var subtotal = 0;
         var hasItems = false;
-        var bundleA  = false; // AccessoryID 1
-        var bundleB  = false; // AccessoryID 3
+        var bundleA  = false;
+        var bundleB  = false;
 
         $.each(accessories, function(i, acc) {
             var qty = acc._qty || 0;
@@ -645,7 +648,6 @@
                     $('#orderSuccessDetail').text(detail);
                     $('#accessoryList').hide();
                     $('#bundleBanner').hide();
-                    $('[class*="total-section"]').hide();
                     $('.total-section').hide();
                     $('#confirmOrderBtn').hide();
                     $('#skipAccessoriesBtn').hide();
@@ -668,7 +670,6 @@
 
     function closeModal() {
         $('#accessoryModal').removeClass('active');
-        // Reset for next time
         $('#accessoryList').show();
         $('#confirmOrderBtn').show().text('Confirm Order');
         $('#skipAccessoriesBtn').show();

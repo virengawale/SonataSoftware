@@ -6,10 +6,10 @@
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 
 /**
- * bike-handler.php
+ * BikeController.php
  *
  * IHttpHandler is gone. ApiController is gone. It's just a PHP file that outputs JSON.
- * The architecture diagram for this would be a single box labeled 'bike-handler.php'
+ * The architecture diagram for this would be a single box labeled 'BikeController.php'
  * with an arrow pointing to it labeled 'everything'.
  *
  * In .NET, routing lived in RouteConfig.cs, handlers in Web.config,
@@ -22,13 +22,14 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 // require_once: because nothing says "enterprise PHP" like manually listing every file
 // you need at the top. No autoloading. No composer (well, not yet). Just you and your
 // directory structure and a quiet optimism that nothing is circular.
-require_once __DIR__ . '/../data/BeachCruiserRepository.php';
-require_once __DIR__ . '/../data/MountainBikeRepository.php';
-require_once __DIR__ . '/../data/AccessoryRepository.php';
-require_once __DIR__ . '/../services/BeachCruiserService.php';
-require_once __DIR__ . '/../services/MountainBikeService.php';
-require_once __DIR__ . '/../services/AccessoryService.php';
-require_once __DIR__ . '/../services/ApplicationServices.php';
+require_once __DIR__ . '/../Models/RepositoryInterface.php';
+require_once __DIR__ . '/../Models/BeachCruiserRepository.php';
+require_once __DIR__ . '/../Models/MountainBikeRepository.php';
+require_once __DIR__ . '/../Models/AccessoryRepository.php';
+require_once __DIR__ . '/../Service/BeachCruiserService.php';
+require_once __DIR__ . '/../Service/MountainBikeService.php';
+require_once __DIR__ . '/../Service/AccessoryService.php';
+require_once __DIR__ . '/../Service/ApplicationServices.php';
 
 // Initialize all services. Every. Single. Request.
 // In .NET, Application_Start ran once and everything lived warm in memory forever.

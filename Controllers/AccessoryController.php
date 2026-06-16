@@ -1,12 +1,12 @@
 <?php
-// Same error_reporting suppression as bike-handler.php.
+// Same error_reporting suppression as BikeController.php.
 // AccessoryService uses create_function() and FILTER_SANITIZE_STRING, both of which
 // PHP 7 will complain about loudly if you let it.
 // We do not let it. Silence, deprecated functions. You still work. That's enough.
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 
 /**
- * accessory-handler.php
+ * AccessoryController.php
  *
  * GET: return accessories (all, or filtered by bikeType).
  * POST: process an order. Validate stock. Apply bundle deal. Deduct. Save. Return JSON.
@@ -17,13 +17,14 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
  * Same outcome. Fewer annotations. More character.
  */
 
-require_once __DIR__ . '/../data/BeachCruiserRepository.php';
-require_once __DIR__ . '/../data/MountainBikeRepository.php';
-require_once __DIR__ . '/../data/AccessoryRepository.php';
-require_once __DIR__ . '/../services/BeachCruiserService.php';
-require_once __DIR__ . '/../services/MountainBikeService.php';
-require_once __DIR__ . '/../services/AccessoryService.php';
-require_once __DIR__ . '/../services/ApplicationServices.php';
+require_once __DIR__ . '/../Models/RepositoryInterface.php';
+require_once __DIR__ . '/../Models/BeachCruiserRepository.php';
+require_once __DIR__ . '/../Models/MountainBikeRepository.php';
+require_once __DIR__ . '/../Models/AccessoryRepository.php';
+require_once __DIR__ . '/../Service/BeachCruiserService.php';
+require_once __DIR__ . '/../Service/MountainBikeService.php';
+require_once __DIR__ . '/../Service/AccessoryService.php';
+require_once __DIR__ . '/../Service/ApplicationServices.php';
 
 $dataFolder = __DIR__ . '/../SampleData';
 ApplicationServices::initialize($dataFolder);
